@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Pulse | Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⌁</span> Service Pulse</div>
+    <span class="top-label"><span class="dot"></span> Operations workspace</span>
+  </header>
+  <main>
+    <div class="intro">
+      <div><div class="eyebrow">OPERATIONS / OVERVIEW</div><h1>Service health</h1>
+      <p class="sub">A daily view of traffic, reliability and spend.</p></div>
+      <div class="data-badge"><span class="dot"></span> Historical dataset <span id="dataset-date"></span></div>
+    </div>
+    <section class="filters" aria-label="Dashboard filters">
+      <label>Service<select id="service"><option value="">All services</option></select></label>
+      <label>From<input type="date" id="start"></label>
+      <label>To<input type="date" id="end"></label>
+      <button id="reset" type="button">Reset filters</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section class="metrics" aria-label="Selected period summary">
+      <article class="metric"><span class="metric-label">Total requests</span><strong id="requests">—</strong><small>Traffic in selected period</small></article>
+      <article class="metric"><span class="metric-label">Error rate</span><strong id="rate">—</strong><small id="error-count">Failed requests / total</small></article>
+      <article class="metric"><span class="metric-label">Total spend</span><strong id="cost">—</strong><small>USD in selected period</small></article>
+    </section>
+    <div class="middle">
+      <section class="panel trend">
+        <div class="panel-head"><div><div class="eyebrow">TREND</div><h2>Daily error rate</h2></div><span class="legend"><i></i> Error rate</span></div>
+        <div id="chart" class="chart"></div>
+      </section>
+      <section class="panel attention">
+        <div class="eyebrow">PRIORITY</div><h2>Needs attention</h2>
+        <p class="sub">Latest day compared with the previous 7 days.</p>
+        <div id="alerts"></div>
+      </section>
+    </div>
+    <section class="panel breakdown">
+      <div class="panel-head"><div><div class="eyebrow">SERVICE DETAIL</div><h2>Service breakdown</h2></div><span id="service-count" class="legend"></span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Service</th><th>Requests</th><th>Error rate</th><th>Spend</th><th>Latest p95</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p class="footnote">Sorted by error rate for the selected period. Latest p95 uses the last available day for each service.</p>
+    </section>
+    <details class="quality"><summary>Data quality notes</summary><p id="quality-text"></p></details>
+  </main>
+</body>
+</html>
